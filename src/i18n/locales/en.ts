@@ -37,7 +37,6 @@ export default {
     title:   'Language',
     en:      'English',
     ar:      'Arabic',
-    hi:      'Hindi',
     restart: 'Restart Required',
     restartMsg: 'The app needs to restart to apply the language direction change.',
     restartBtn: 'Restart Now',
