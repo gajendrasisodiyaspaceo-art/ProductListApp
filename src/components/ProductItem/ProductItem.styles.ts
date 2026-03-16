@@ -8,7 +8,7 @@ export default StyleSheet.create({
     alignItems: 'flex-start',
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
-    padding: spacing.md + 2,
+    overflow: 'hidden',
     borderWidth: 1.5,
     borderColor: colors.border,
     ...Platform.select({
@@ -17,25 +17,46 @@ export default StyleSheet.create({
     }),
   },
   cardLandscape: {
-    minHeight: 120,
+    minHeight: 130,
   },
   cardSelected: {
     borderColor: colors.primary,
     backgroundColor: colors.primaryLight,
   },
 
+  // Image
+  image: {
+    width: 100,
+    height: 110,
+    backgroundColor: colors.background,
+  },
+  imageLandscape: {
+    width: 90,
+    height: '100%' as unknown as number,
+  },
+
+  // Right side content
   content: {
     flex: 1,
-    marginLeft: spacing.sm + 2,
+    padding: spacing.md,
+    paddingLeft: spacing.md - 2,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: spacing.xs,
+    marginBottom: spacing.xs,
   },
   title: {
-    marginBottom: spacing.xs,
+    flex: 1,
     lineHeight: 20,
   },
   price: {
     marginBottom: spacing.sm,
   },
 
+  // Tags
   tagsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',

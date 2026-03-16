@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, Image } from 'react-native';
 import Checkbox from '../../common/Checkbox/Checkbox';
 import CustomText from '../../common/CustomText/CustomText';
 import { Product } from '../../types';
@@ -23,20 +23,32 @@ const ProductItem = memo(({ item, selected, numColumns, onToggleSelect }: Produc
     onPress={() => onToggleSelect(item.id)}
     activeOpacity={0.82}
   >
-    <Checkbox
-      checked={selected}
-      onToggle={() => onToggleSelect(item.id)}
+    {/* Product Image */}
+    <Image
+      source={item.image}
+      style={[styles.image, numColumns === 2 && styles.imageLandscape]}
+      resizeMode="cover"
     />
 
+    {/* Right Content */}
     <View style={styles.content}>
-      <CustomText variant="bodyBold" numberOfLines={2} style={styles.title}>
-        {item.title}
-      </CustomText>
+      {/* Title + Checkbox Row */}
+      <View style={styles.titleRow}>
+        <CustomText variant="bodyBold" numberOfLines={2} style={styles.title}>
+          {item.title}
+        </CustomText>
+        <Checkbox
+          checked={selected}
+          onToggle={() => onToggleSelect(item.id)}
+          size={22}
+        />
+      </View>
 
       <CustomText variant="price" style={styles.price}>
         ${item.price.toFixed(2)}
       </CustomText>
 
+      {/* Tags */}
       <View style={styles.tagsRow}>
         {item.tags.map(tag => (
           <View key={tag} style={[styles.tag, { backgroundColor: getTagColor(tag) }]}>
