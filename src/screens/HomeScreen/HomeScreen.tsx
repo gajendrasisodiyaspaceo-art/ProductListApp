@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { View, SafeAreaView, StatusBar } from 'react-native';
 import { useWindowDimensions } from 'react-native';
 
@@ -7,6 +7,7 @@ import SearchBar   from '../../components/SearchBar/SearchBar';
 import ActionsBar  from '../../components/ActionsBar/ActionsBar';
 import ProductList from '../../components/ProductList/ProductList';
 import CustomText  from '../../common/CustomText/CustomText';
+import Toast       from '../../common/Toast/Toast';
 
 import { Product, SortState } from '../../types';
 import { INITIAL_PRODUCTS } from '../../data/products';
@@ -27,6 +28,18 @@ const HomeScreen = () => {
   const [sortState,   setSortState]   = useState<SortState>('none');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
+  // ── Toast state ────────────────────────────────────────────────────────────
+  const [toastVisible,  setToastVisible]  = useState(false);
+  const [toastMessage,  setToastMessage]  = useState('');
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showToast = useCallback((message: string) => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToastMessage(message);
+    setToastVisible(true);
+    toastTimer.current = setTimeout(() => setToastVisible(false), 2500);
+  }, []);
+
   // ── Debounced search — activates only at ≥ 3 chars ────────────────────────
   useEffect(() => {
     const trimmed = query.trim();
@@ -39,6 +52,11 @@ const HomeScreen = () => {
   useEffect(() => {
     if (query.trim().length === 0) setActiveQuery('');
   }, [query]);
+
+  // ── Cleanup toast timer on unmount ─────────────────────────────────────────
+  useEffect(() => {
+    return () => { if (toastTimer.current) clearTimeout(toastTimer.current); };
+  }, []);
 
   // ── Derived: filtered + sorted ─────────────────────────────────────────────
   const displayedItems = useMemo<Product[]>(() => {
@@ -65,15 +83,17 @@ const HomeScreen = () => {
   }, [displayedItems, selectedIds]);
 
   const handleDeleteSelected = useCallback(() => {
+    const count = selectedIds.size;
     setItems(prev => prev.filter(p => !selectedIds.has(p.id)));
     setSelectedIds(new Set());
-  }, [selectedIds]);
+    showToast(`${count} item${count !== 1 ? 's' : ''} deleted`);
+  }, [selectedIds, showToast]);
 
   // ── Derived flags ──────────────────────────────────────────────────────────
-  const allSelected  = displayedItems.length > 0 && displayedItems.every(p => selectedIds.has(p.id));
-  const showWaitHint = query.trim().length > 0 && query.trim().length < MIN_SEARCH_LENGTH;
+  const allSelected    = displayedItems.length > 0 && displayedItems.every(p => selectedIds.has(p.id));
+  const showWaitHint   = query.trim().length > 0 && query.trim().length < MIN_SEARCH_LENGTH;
   const showResultChip = activeQuery.length > 0;
-  const charsLeft    = MIN_SEARCH_LENGTH - query.trim().length;
+  const charsLeft      = MIN_SEARCH_LENGTH - query.trim().length;
 
   return (
     <SafeAreaView style={styles.root}>
@@ -114,6 +134,9 @@ const HomeScreen = () => {
         onToggleSelect={handleToggleSelect}
         searchQuery={query}
       />
+
+      {/* Toast notification */}
+      <Toast visible={toastVisible} message={toastMessage} type="success" />
     </SafeAreaView>
   );
 };

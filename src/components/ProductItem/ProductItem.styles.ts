@@ -1,11 +1,14 @@
 import { StyleSheet, Platform } from 'react-native';
 import { colors, spacing, borderRadius, shadow } from '../../styles/theme';
 
+const IMAGE_WIDTH = 100;
+const IMAGE_HEIGHT = 115;
+
 export default StyleSheet.create({
   card: {
     flex: 1,
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'stretch',
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
     overflow: 'hidden',
@@ -24,22 +27,33 @@ export default StyleSheet.create({
     backgroundColor: colors.primaryLight,
   },
 
-  // Image
-  image: {
-    width: 100,
-    height: 110,
+  // Image wrapper — fixed size container
+  imageWrapper: {
+    width: IMAGE_WIDTH,
+    height: IMAGE_HEIGHT,
     backgroundColor: colors.background,
+    flexShrink: 0,
   },
-  imageLandscape: {
+  imageWrapperLandscape: {
     width: 90,
     height: '100%' as unknown as number,
+  },
+  image: {
+    width: '100%',
+    height: '100%',
+  },
+  imageFallback: {
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.background,
   },
 
   // Right side content
   content: {
     flex: 1,
     padding: spacing.md,
-    paddingLeft: spacing.md - 2,
   },
   titleRow: {
     flexDirection: 'row',
