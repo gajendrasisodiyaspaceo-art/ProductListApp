@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { View, SafeAreaView, StatusBar } from 'react-native';
 import { useWindowDimensions } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import Header      from '../../components/Header/Header';
 import SearchBar   from '../../components/SearchBar/SearchBar';
@@ -17,6 +18,7 @@ import { colors } from '../../styles/theme';
 import styles from './HomeScreen.styles';
 
 const HomeScreen = () => {
+  const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
   const isLandscape = width > height;
   const numColumns  = isLandscape ? 2 : 1;
@@ -28,9 +30,9 @@ const HomeScreen = () => {
   const [sortState,   setSortState]   = useState<SortState>('none');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
-  // ── Toast state ────────────────────────────────────────────────────────────
-  const [toastVisible,  setToastVisible]  = useState(false);
-  const [toastMessage,  setToastMessage]  = useState('');
+  // ── Toast ──────────────────────────────────────────────────────────────────
+  const [toastVisible, setToastVisible] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const showToast = useCallback((message: string) => {
@@ -40,7 +42,7 @@ const HomeScreen = () => {
     toastTimer.current = setTimeout(() => setToastVisible(false), 2500);
   }, []);
 
-  // ── Debounced search — activates only at ≥ 3 chars ────────────────────────
+  // ── Debounced search ───────────────────────────────────────────────────────
   useEffect(() => {
     const trimmed = query.trim();
     if (trimmed.length === 0) { setActiveQuery(''); return; }
@@ -53,12 +55,12 @@ const HomeScreen = () => {
     if (query.trim().length === 0) setActiveQuery('');
   }, [query]);
 
-  // ── Cleanup toast timer on unmount ─────────────────────────────────────────
+  // ── Cleanup ────────────────────────────────────────────────────────────────
   useEffect(() => {
     return () => { if (toastTimer.current) clearTimeout(toastTimer.current); };
   }, []);
 
-  // ── Derived: filtered + sorted ─────────────────────────────────────────────
+  // ── Derived list ───────────────────────────────────────────────────────────
   const displayedItems = useMemo<Product[]>(() => {
     const filtered = filterProducts(items, activeQuery);
     return sortProducts(filtered, sortState);
@@ -86,8 +88,8 @@ const HomeScreen = () => {
     const count = selectedIds.size;
     setItems(prev => prev.filter(p => !selectedIds.has(p.id)));
     setSelectedIds(new Set());
-    showToast(`${count} item${count !== 1 ? 's' : ''} deleted`);
-  }, [selectedIds, showToast]);
+    showToast(t('toast.deleted', { count }));
+  }, [selectedIds, showToast, t]);
 
   // ── Derived flags ──────────────────────────────────────────────────────────
   const allSelected    = displayedItems.length > 0 && displayedItems.every(p => selectedIds.has(p.id));
@@ -111,18 +113,18 @@ const HomeScreen = () => {
         onDeleteSelected={handleDeleteSelected}
       />
 
-      {/* Status chips */}
+      {/* Search status chips */}
       {showResultChip && (
         <View style={styles.chip}>
           <CustomText variant="small" style={styles.chipText}>
-            {displayedItems.length} result{displayedItems.length !== 1 ? 's' : ''} for "{activeQuery}"
+            {t('search.results', { count: displayedItems.length, query: activeQuery })}
           </CustomText>
         </View>
       )}
       {showWaitHint && (
         <View style={[styles.chip, styles.chipWarn]}>
           <CustomText variant="small" style={styles.chipText}>
-            Type {charsLeft} more character{charsLeft !== 1 ? 's' : ''} to search…
+            {t('search.waitHint', { count: charsLeft })}
           </CustomText>
         </View>
       )}
@@ -135,7 +137,6 @@ const HomeScreen = () => {
         searchQuery={query}
       />
 
-      {/* Toast notification */}
       <Toast visible={toastVisible} message={toastMessage} type="success" />
     </SafeAreaView>
   );

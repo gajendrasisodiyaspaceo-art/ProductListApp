@@ -13,7 +13,6 @@ export default StyleSheet.create({
     gap: spacing.xs,
   },
 
-  // Variants
   primary: {
     backgroundColor: colors.primary,
     borderColor: colors.primary,
@@ -35,7 +34,6 @@ export default StyleSheet.create({
     borderColor: colors.primary,
   },
 
-  // Text colours per variant
   primaryText: { color: colors.textInverse },
   successText: { color: colors.successDark },
   dangerText:  { color: colors.danger },

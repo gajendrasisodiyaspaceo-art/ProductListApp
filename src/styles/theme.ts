@@ -1,12 +1,11 @@
-// ─── Global Theme ─────────────────────────────────────────────────────────────
+
 
 export const colors = {
-  // Brand
+  
   primary:       '#6366F1',
   primaryLight:  '#F5F5FF',
   primaryDark:   '#4F46E5',
 
-  // Semantic
   success:       '#10B981',
   successLight:  '#ECFDF5',
   successDark:   '#059669',
@@ -16,14 +15,12 @@ export const colors = {
   warning:       '#F59E0B',
   warningLight:  '#FFF7ED',
 
-  // Surface
   background:    '#F8F9FA',
   surface:       '#FFFFFF',
   border:        '#EAECEF',
   borderLight:   '#DDE2E8',
   borderMuted:   '#E2E8F0',
 
-  // Text
   text:          '#1A1D23',
   textSecondary: '#6B7684',
   textMuted:     '#9CA3AF',
@@ -31,7 +28,6 @@ export const colors = {
   textTag:       '#4B5563',
   textInverse:   '#FFFFFF',
 
-  // Misc
   checkboxBorder: '#CBD5E1',
   chipSearch:    '#EEF2FF',
   chipWarn:      '#FFF7ED',

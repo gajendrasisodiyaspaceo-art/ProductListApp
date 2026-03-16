@@ -27,7 +27,6 @@ export default StyleSheet.create({
     backgroundColor: colors.primaryLight,
   },
 
-  // Image wrapper — fixed size container
   imageWrapper: {
     width: IMAGE_WIDTH,
     height: IMAGE_HEIGHT,
@@ -50,7 +49,6 @@ export default StyleSheet.create({
     backgroundColor: colors.background,
   },
 
-  // Right side content
   content: {
     flex: 1,
     padding: spacing.md,
@@ -69,8 +67,6 @@ export default StyleSheet.create({
   price: {
     marginBottom: spacing.sm,
   },
-
-  // Tags
   tagsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',

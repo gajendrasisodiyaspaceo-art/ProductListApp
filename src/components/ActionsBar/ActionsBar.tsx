@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import Icon from '@react-native-vector-icons/material-icons';
 import CustomButton from '../../common/CustomButton/CustomButton';
 import SortButton from '../SortButton/SortButton';
@@ -8,12 +9,12 @@ import { colors } from '../../styles/theme';
 import styles from './ActionsBar.styles';
 
 interface ActionsBarProps {
-  sortState: SortState;
-  onSort: () => void;
-  selectedCount: number;
-  allSelected: boolean;
-  hasItems: boolean;
-  onSelectAll: () => void;
+  sortState:       SortState;
+  onSort:          () => void;
+  selectedCount:   number;
+  allSelected:     boolean;
+  hasItems:        boolean;
+  onSelectAll:     () => void;
   onDeleteSelected: () => void;
 }
 
@@ -25,36 +26,42 @@ const ActionsBar = memo(({
   hasItems,
   onSelectAll,
   onDeleteSelected,
-}: ActionsBarProps) => (
-  <View style={styles.container}>
-    <SortButton sortState={sortState} onPress={onSort} />
+}: ActionsBarProps) => {
+  const { t } = useTranslation();
 
-    <View style={styles.rightGroup}>
-      {/* Select / Deselect All */}
-      <CustomButton
-        label={allSelected ? 'Deselect All' : 'Select All'}
-        variant={allSelected ? 'success' : 'outline'}
-        onPress={onSelectAll}
-        disabled={!hasItems}
-        leftIcon={
-          <Icon
-            name={allSelected ? 'deselect' : 'select-all'}
-            size={15}
-            color={allSelected ? colors.successDark : colors.textSecondary}
-          />
-        }
-      />
+  const deleteLabel = selectedCount > 0
+    ? t('actions.deleteCount', { count: selectedCount })
+    : t('actions.delete');
 
-      {/* Delete Selected */}
-      <CustomButton
-        label={selectedCount > 0 ? `Delete (${selectedCount})` : 'Delete'}
-        variant="danger"
-        onPress={onDeleteSelected}
-        disabled={selectedCount === 0}
-        leftIcon={<Icon name="delete" size={15} color={colors.danger} />}
-      />
+  return (
+    <View style={styles.container}>
+      <SortButton sortState={sortState} onPress={onSort} />
+
+      <View style={styles.rightGroup}>
+        <CustomButton
+          label={allSelected ? t('actions.deselectAll') : t('actions.selectAll')}
+          variant={allSelected ? 'success' : 'outline'}
+          onPress={onSelectAll}
+          disabled={!hasItems}
+          leftIcon={
+            <Icon
+              name={allSelected ? 'deselect' : 'select-all'}
+              size={15}
+              color={allSelected ? colors.successDark : colors.textSecondary}
+            />
+          }
+        />
+
+        <CustomButton
+          label={deleteLabel}
+          variant="danger"
+          onPress={onDeleteSelected}
+          disabled={selectedCount === 0}
+          leftIcon={<Icon name="delete" size={15} color={colors.danger} />}
+        />
+      </View>
     </View>
-  </View>
-));
+  );
+});
 
 export default ActionsBar;

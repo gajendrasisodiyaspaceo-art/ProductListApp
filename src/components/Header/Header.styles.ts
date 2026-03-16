@@ -20,6 +20,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
+    marginBottom: spacing.xxs,
   },
   title: {
     marginLeft: spacing.xs,

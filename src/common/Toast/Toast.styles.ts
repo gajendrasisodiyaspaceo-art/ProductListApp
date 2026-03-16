@@ -16,7 +16,6 @@ export default StyleSheet.create({
     ...shadow.medium,
   },
 
-  // Type variants
   success: {
     backgroundColor: '#1A2E22',
   },
@@ -27,7 +26,6 @@ export default StyleSheet.create({
     backgroundColor: '#1A1D2E',
   },
 
-  // Icon colours (read as string in component)
   successIcon: colors.success as unknown as never,
   errorIcon:   colors.danger  as unknown as never,
   infoIcon:    colors.primary as unknown as never,
