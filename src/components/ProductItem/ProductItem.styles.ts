@@ -1,8 +1,8 @@
 import { StyleSheet, Platform } from 'react-native';
 import { colors, spacing, borderRadius, shadow } from '../../styles/theme';
 
-const IMAGE_WIDTH = 100;
-const IMAGE_HEIGHT = 115;
+const IMAGE_WIDTH   = 105;
+const IMAGE_HEIGHT  = 120;
 
 export default StyleSheet.create({
   card: {
@@ -12,8 +12,7 @@ export default StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
     overflow: 'hidden',
-    borderWidth: 1.5,
-    borderColor: colors.border,
+    borderWidth: 0,
     ...Platform.select({
       ios:     { ...shadow.medium },
       android: { elevation: shadow.medium.elevation },
@@ -23,14 +22,27 @@ export default StyleSheet.create({
     minHeight: 130,
   },
   cardSelected: {
-    borderColor: colors.primary,
     backgroundColor: colors.primaryLight,
   },
 
+  // Left violet stripe shown when selected
+  selectedStripe: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 4,
+    backgroundColor: colors.selectedStripe,
+    borderTopLeftRadius: borderRadius.xl,
+    borderBottomLeftRadius: borderRadius.xl,
+    zIndex: 1,
+  },
+
+  // Image
   imageWrapper: {
     width: IMAGE_WIDTH,
     height: IMAGE_HEIGHT,
-    backgroundColor: colors.background,
+    backgroundColor: colors.borderLight,
     flexShrink: 0,
   },
   imageWrapperLandscape: {
@@ -46,35 +58,42 @@ export default StyleSheet.create({
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.background,
+    backgroundColor: colors.borderLight,
   },
 
+  // Content
   content: {
     flex: 1,
-    padding: spacing.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md - 1,
+    justifyContent: 'space-between',
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     gap: spacing.xs,
-    marginBottom: spacing.xs,
   },
   title: {
     flex: 1,
-    lineHeight: 20,
+    lineHeight: 21,
+    color: colors.text,
   },
   price: {
-    marginBottom: spacing.sm,
+    marginTop: spacing.xs,
+    letterSpacing: -0.3,
   },
+
+  // Tags
   tagsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: spacing.xs + 1,
+    gap: spacing.xs,
+    marginTop: spacing.sm,
   },
   tag: {
     paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xxs + 1,
-    borderRadius: borderRadius.sm,
+    paddingVertical: 3,
+    borderRadius: borderRadius.full,
   },
 });

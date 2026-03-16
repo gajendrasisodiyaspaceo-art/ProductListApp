@@ -27,13 +27,16 @@ const ProductItem = memo(({ item, selected, numColumns, onToggleSelect }: Produc
         selected && styles.cardSelected,
       ]}
       onPress={() => onToggleSelect(item.id)}
-      activeOpacity={0.82}
+      activeOpacity={0.88}
     >
-      {/* Product Image or Fallback */}
+      {/* Selected stripe */}
+      {selected && <View style={styles.selectedStripe} />}
+
+      {/* Product Image */}
       <View style={[styles.imageWrapper, isLandscape && styles.imageWrapperLandscape]}>
         {imageError ? (
           <View style={styles.imageFallback}>
-            <Icon name="image-not-supported" size={32} color={colors.borderMuted} />
+            <Icon name="image-not-supported" size={28} color={colors.borderMuted} />
           </View>
         ) : (
           <Image
@@ -47,7 +50,7 @@ const ProductItem = memo(({ item, selected, numColumns, onToggleSelect }: Produc
 
       {/* Right Content */}
       <View style={styles.content}>
-        {/* Title + Checkbox Row */}
+        {/* Title + Checkbox */}
         <View style={styles.titleRow}>
           <CustomText variant="bodyBold" numberOfLines={2} style={styles.title}>
             {item.title}
@@ -59,6 +62,7 @@ const ProductItem = memo(({ item, selected, numColumns, onToggleSelect }: Produc
           />
         </View>
 
+        {/* Price */}
         <CustomText variant="price" style={styles.price}>
           ${item.price.toFixed(2)}
         </CustomText>

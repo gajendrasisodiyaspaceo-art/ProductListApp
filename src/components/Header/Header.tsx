@@ -20,19 +20,19 @@ const Header = memo(({ itemCount, isLandscape }: HeaderProps) => {
       {/* Left: icon + title + count */}
       <View>
         <View style={styles.titleRow}>
-          <Icon name="storefront" size={20} color={colors.primary} />
+          <Icon name="storefront" size={22} color={colors.primaryMid} />
           <CustomText variant="heading" style={styles.title}>
             {t('header.title')}
           </CustomText>
         </View>
-        <CustomText variant="caption">
+        <CustomText variant="caption" style={styles.subtitle}>
           {t('header.itemCount', { count: itemCount })}
-          {' · '}
+          {'  ·  '}
           {isLandscape ? t('header.landscape') : t('header.portrait')}
         </CustomText>
       </View>
 
-      {/* Right: Language selector */}
+      {/* Right: language selector */}
       <LanguageSelector />
     </View>
   );

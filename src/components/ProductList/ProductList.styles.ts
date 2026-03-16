@@ -3,15 +3,16 @@ import { spacing, colors } from '../../styles/theme';
 
 export default StyleSheet.create({
   listContent: {
-    paddingHorizontal: spacing.md + 2,
-    paddingBottom: spacing.xxxl,
-    gap: spacing.sm + 2,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.xxxl + 8,
+    gap: spacing.md,
   },
   listContentEmpty: {
     flexGrow: 1,
   },
   columnWrapper: {
-    gap: spacing.sm + 2,
+    gap: spacing.md,
   },
   emptyContainer: {
     flex: 1,

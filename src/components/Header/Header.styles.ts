@@ -7,10 +7,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm + 2,
-    backgroundColor: colors.surface,
+    paddingVertical: spacing.md,
+    backgroundColor: colors.headerBg,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.headerBorder,
     ...Platform.select({
       ios:     { paddingTop: spacing.sm },
       android: { paddingTop: spacing.md },
@@ -20,9 +20,12 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    marginBottom: spacing.xxs,
+    marginBottom: spacing.xxs + 1,
   },
   title: {
-    marginLeft: spacing.xs,
+    color: colors.headerText,
+  },
+  subtitle: {
+    color: colors.headerSub,
   },
 });

@@ -5,17 +5,16 @@ export default StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: spacing.md + 2,
-    marginVertical: spacing.sm + 2,
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.md,
+    marginBottom: spacing.sm,
     backgroundColor: colors.surface,
-    borderRadius: borderRadius.lg,
-    borderWidth: 1.5,
-    borderColor: colors.borderLight,
-    paddingHorizontal: spacing.md,
-    height: 46,
+    borderRadius: borderRadius.full,
+    paddingHorizontal: spacing.lg,
+    height: 48,
     ...Platform.select({
       ios:     { ...shadow.light },
-      android: { elevation: shadow.light.elevation },
+      android: { elevation: 3 },
     }),
   },
   icon: {
@@ -23,11 +22,13 @@ export default StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: 15,
+    fontSize: 14,
     color: colors.text,
     paddingVertical: 0,
+    letterSpacing: 0.1,
   },
   clearBtn: {
     padding: spacing.xs,
+    marginLeft: spacing.xs,
   },
 });

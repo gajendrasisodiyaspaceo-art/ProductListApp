@@ -7,38 +7,37 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm + 1,
-    borderRadius: borderRadius.md,
-    borderWidth: 1.5,
+    paddingVertical: spacing.sm + 2,
+    borderRadius: borderRadius.full,
+    borderWidth: 0,
     gap: spacing.xs,
   },
 
+  // Variants
   primary: {
     backgroundColor: colors.primary,
-    borderColor: colors.primary,
   },
   success: {
     backgroundColor: colors.successLight,
-    borderColor: colors.success,
   },
   danger: {
     backgroundColor: colors.dangerLight,
-    borderColor: colors.dangerBorder,
   },
   outline: {
     backgroundColor: colors.surface,
-    borderColor: colors.borderLight,
+    borderWidth: 1.5,
+    borderColor: colors.border,
   },
   ghost: {
     backgroundColor: colors.primaryLight,
-    borderColor: colors.primary,
   },
 
-  primaryText: { color: colors.textInverse },
-  successText: { color: colors.successDark },
-  dangerText:  { color: colors.danger },
-  outlineText: { color: colors.text },
-  ghostText:   { color: colors.primary },
+  // Text colours
+  primaryText:  { color: colors.textInverse },
+  successText:  { color: colors.successDark },
+  dangerText:   { color: colors.danger },
+  outlineText:  { color: colors.textSecondary },
+  ghostText:    { color: colors.primary },
 
-  disabled: { opacity: 0.45 },
+  disabled: { opacity: 0.42 },
 });

@@ -1,11 +1,13 @@
+// Pastel tag palette — matches new violet/slate theme
 const TAG_PALETTE = [
-  '#E8F4FD',
-  '#FFF3E0',
-  '#E8F5E9',
-  '#F3E5F5',
-  '#FCE4EC',
-  '#E0F7FA',
-  '#FFFDE7',
+  '#EDE9FE', // violet-100
+  '#DBEAFE', // blue-100
+  '#D1FAE5', // emerald-100
+  '#FEE2E2', // red-100
+  '#FEF3C7', // amber-100
+  '#E0F2FE', // sky-100
+  '#FCE7F3', // pink-100
+  '#F0FDF4', // green-50
 ];
 
 const cache: Record<string, string> = {};

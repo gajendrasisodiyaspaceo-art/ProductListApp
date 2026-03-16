@@ -23,14 +23,12 @@ const HomeScreen = () => {
   const isLandscape = width > height;
   const numColumns  = isLandscape ? 2 : 1;
 
-  // ── State ──────────────────────────────────────────────────────────────────
   const [items,       setItems]       = useState<Product[]>(INITIAL_PRODUCTS);
   const [query,       setQuery]       = useState<string>('');
   const [activeQuery, setActiveQuery] = useState<string>('');
   const [sortState,   setSortState]   = useState<SortState>('none');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
-  // ── Toast ──────────────────────────────────────────────────────────────────
   const [toastVisible, setToastVisible] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -42,7 +40,6 @@ const HomeScreen = () => {
     toastTimer.current = setTimeout(() => setToastVisible(false), 2500);
   }, []);
 
-  // ── Debounced search ───────────────────────────────────────────────────────
   useEffect(() => {
     const trimmed = query.trim();
     if (trimmed.length === 0) { setActiveQuery(''); return; }
@@ -55,18 +52,16 @@ const HomeScreen = () => {
     if (query.trim().length === 0) setActiveQuery('');
   }, [query]);
 
-  // ── Cleanup ────────────────────────────────────────────────────────────────
   useEffect(() => {
     return () => { if (toastTimer.current) clearTimeout(toastTimer.current); };
   }, []);
 
-  // ── Derived list ───────────────────────────────────────────────────────────
+
   const displayedItems = useMemo<Product[]>(() => {
     const filtered = filterProducts(items, activeQuery);
     return sortProducts(filtered, sortState);
   }, [items, activeQuery, sortState]);
 
-  // ── Handlers ───────────────────────────────────────────────────────────────
   const handleSort = useCallback(() => {
     setSortState(prev => nextSortState(prev));
   }, []);
@@ -91,7 +86,6 @@ const HomeScreen = () => {
     showToast(t('toast.deleted', { count }));
   }, [selectedIds, showToast, t]);
 
-  // ── Derived flags ──────────────────────────────────────────────────────────
   const allSelected    = displayedItems.length > 0 && displayedItems.every(p => selectedIds.has(p.id));
   const showWaitHint   = query.trim().length > 0 && query.trim().length < MIN_SEARCH_LENGTH;
   const showResultChip = activeQuery.length > 0;
@@ -113,7 +107,6 @@ const HomeScreen = () => {
         onDeleteSelected={handleDeleteSelected}
       />
 
-      {/* Search status chips */}
       {showResultChip && (
         <View style={styles.chip}>
           <CustomText variant="small" style={styles.chipText}>

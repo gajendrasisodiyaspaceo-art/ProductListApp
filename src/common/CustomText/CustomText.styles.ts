@@ -9,6 +9,6 @@ export default StyleSheet.create({
   caption:     { ...typography.caption,     color: colors.textSecondary },
   captionBold: { ...typography.captionBold, color: colors.text },
   small:       { ...typography.small,       color: colors.textMuted },
-  tag:         { ...typography.tag,         color: colors.textTag, textTransform: 'capitalize' },
-  price:       { ...typography.price,       color: colors.primary },
+  tag:         { ...typography.tag,         color: colors.textTag, textTransform: 'uppercase', letterSpacing: 0.4 },
+  price:       { ...typography.price,       color: colors.price },
 });
