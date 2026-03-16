@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { View } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import Icon from '@react-native-vector-icons/material-icons';
 import CustomButton from '../../common/CustomButton/CustomButton';
 import SortButton from '../SortButton/SortButton';
 import { SortState } from '../../types';

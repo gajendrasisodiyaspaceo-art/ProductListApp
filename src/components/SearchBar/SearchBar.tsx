@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { View, TextInput, TouchableOpacity, Platform } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import Icon from '@react-native-vector-icons/material-icons';
 import { colors } from '../../styles/theme';
 import styles from './SearchBar.styles';
 

@@ -1,6 +1,6 @@
 import React, { memo, useCallback } from 'react';
 import { FlatList, View } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import Icon from '@react-native-vector-icons/material-icons';
 import ProductItem from '../ProductItem/ProductItem';
 import CustomText from '../../common/CustomText/CustomText';
 import { Product } from '../../types';
