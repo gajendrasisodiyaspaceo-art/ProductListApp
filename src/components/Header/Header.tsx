@@ -17,23 +17,27 @@ const Header = memo(({ itemCount, isLandscape }: HeaderProps) => {
 
   return (
     <View style={styles.container}>
-      {/* Left: icon + title + count */}
-      <View>
-        <View style={styles.titleRow}>
-          <Icon name="storefront" size={22} color={colors.primaryMid} />
-          <CustomText variant="heading" style={styles.title}>
-            {t('header.title')}
+      <View style={styles.topRow}>
+        {/* Left: icon + title */}
+        <View>
+          <View style={styles.titleRow}>
+            <View style={styles.iconBg}>
+              <Icon name="storefront" size={20} color={colors.primaryMid} />
+            </View>
+            <CustomText variant="heading" style={styles.title}>
+              {t('header.title')}
+            </CustomText>
+          </View>
+          <CustomText variant="caption" style={styles.subtitle}>
+            {t('header.itemCount', { count: itemCount })}
+            {'  ·  '}
+            {isLandscape ? t('header.landscape') : t('header.portrait')}
           </CustomText>
         </View>
-        <CustomText variant="caption" style={styles.subtitle}>
-          {t('header.itemCount', { count: itemCount })}
-          {'  ·  '}
-          {isLandscape ? t('header.landscape') : t('header.portrait')}
-        </CustomText>
-      </View>
 
-      {/* Right: language selector */}
-      <LanguageSelector />
+        {/* Right: language selector */}
+        <LanguageSelector />
+      </View>
     </View>
   );
 });

@@ -23,48 +23,45 @@ const HomeScreen = () => {
   const isLandscape = width > height;
   const numColumns  = isLandscape ? 2 : 1;
 
+  // ── State ──────────────────────────────────────────────────────────────────
   const [items,       setItems]       = useState<Product[]>(INITIAL_PRODUCTS);
-  const [query,       setQuery]       = useState<string>('');
-  const [activeQuery, setActiveQuery] = useState<string>('');
+  const [query,       setQuery]       = useState('');
+  const [activeQuery, setActiveQuery] = useState('');
   const [sortState,   setSortState]   = useState<SortState>('none');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
+  // ── Toast ──────────────────────────────────────────────────────────────────
   const [toastVisible, setToastVisible] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const showToast = useCallback((message: string) => {
+  const showToast = useCallback((msg: string) => {
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    setToastMessage(message);
+    setToastMessage(msg);
     setToastVisible(true);
     toastTimer.current = setTimeout(() => setToastVisible(false), 2500);
   }, []);
 
+  // ── Debounced search ───────────────────────────────────────────────────────
   useEffect(() => {
     const trimmed = query.trim();
-    if (trimmed.length === 0) { setActiveQuery(''); return; }
+    if (trimmed.length === 0)             { setActiveQuery(''); return; }
     if (trimmed.length < MIN_SEARCH_LENGTH) return;
-    const timer = setTimeout(() => setActiveQuery(trimmed.toLowerCase()), 200);
-    return () => clearTimeout(timer);
+    const t = setTimeout(() => setActiveQuery(trimmed.toLowerCase()), 200);
+    return () => clearTimeout(t);
   }, [query]);
 
-  useEffect(() => {
-    if (query.trim().length === 0) setActiveQuery('');
-  }, [query]);
+  useEffect(() => { if (query.trim().length === 0) setActiveQuery(''); }, [query]);
+  useEffect(() => { return () => { if (toastTimer.current) clearTimeout(toastTimer.current); }; }, []);
 
-  useEffect(() => {
-    return () => { if (toastTimer.current) clearTimeout(toastTimer.current); };
-  }, []);
-
-
+  // ── Derived list ───────────────────────────────────────────────────────────
   const displayedItems = useMemo<Product[]>(() => {
     const filtered = filterProducts(items, activeQuery);
     return sortProducts(filtered, sortState);
   }, [items, activeQuery, sortState]);
 
-  const handleSort = useCallback(() => {
-    setSortState(prev => nextSortState(prev));
-  }, []);
+  // ── Handlers ───────────────────────────────────────────────────────────────
+  const handleSort = useCallback(() => setSortState(prev => nextSortState(prev)), []);
 
   const handleToggleSelect = useCallback((id: string) => {
     setSelectedIds(prev => {
@@ -75,8 +72,8 @@ const HomeScreen = () => {
   }, []);
 
   const handleSelectAll = useCallback(() => {
-    const allSelected = displayedItems.every(p => selectedIds.has(p.id));
-    setSelectedIds(allSelected ? new Set() : new Set(displayedItems.map(p => p.id)));
+    const allSel = displayedItems.every(p => selectedIds.has(p.id));
+    setSelectedIds(allSel ? new Set() : new Set(displayedItems.map(p => p.id)));
   }, [displayedItems, selectedIds]);
 
   const handleDeleteSelected = useCallback(() => {
@@ -86,6 +83,7 @@ const HomeScreen = () => {
     showToast(t('toast.deleted', { count }));
   }, [selectedIds, showToast, t]);
 
+  // ── Flags ──────────────────────────────────────────────────────────────────
   const allSelected    = displayedItems.length > 0 && displayedItems.every(p => selectedIds.has(p.id));
   const showWaitHint   = query.trim().length > 0 && query.trim().length < MIN_SEARCH_LENGTH;
   const showResultChip = activeQuery.length > 0;
@@ -93,10 +91,15 @@ const HomeScreen = () => {
 
   return (
     <SafeAreaView style={styles.root}>
-      <StatusBar barStyle="dark-content" backgroundColor={colors.surface} />
+      <StatusBar barStyle="light-content" backgroundColor={colors.headerBg} />
 
+      {/* Dark header with curved bottom */}
       <Header itemCount={items.length} isLandscape={isLandscape} />
+
+      {/* Search bar overlapping header */}
       <SearchBar value={query} onChangeText={setQuery} />
+
+      {/* Floating actions card */}
       <ActionsBar
         sortState={sortState}
         onSort={handleSort}
@@ -107,20 +110,39 @@ const HomeScreen = () => {
         onDeleteSelected={handleDeleteSelected}
       />
 
-      {showResultChip && (
-        <View style={styles.chip}>
-          <CustomText variant="small" style={styles.chipText}>
-            {t('search.results', { count: displayedItems.length, query: activeQuery })}
-          </CustomText>
+      {/* Status chips */}
+      {(showResultChip || showWaitHint) && (
+        <View style={styles.chipsRow}>
+          {showResultChip && (
+            <View style={styles.chip}>
+              <View style={styles.chipDot} />
+              <CustomText variant="small" style={styles.chipText}>
+                {t('search.results', { count: displayedItems.length, query: activeQuery })}
+              </CustomText>
+            </View>
+          )}
+          {showWaitHint && (
+            <View style={[styles.chip, styles.chipWarn]}>
+              <View style={[styles.chipDot, styles.chipDotWarn]} />
+              <CustomText variant="small" style={styles.chipText}>
+                {t('search.waitHint', { count: charsLeft })}
+              </CustomText>
+            </View>
+          )}
         </View>
       )}
-      {showWaitHint && (
-        <View style={[styles.chip, styles.chipWarn]}>
-          <CustomText variant="small" style={styles.chipText}>
-            {t('search.waitHint', { count: charsLeft })}
+
+      {/* Section label */}
+      <View style={styles.sectionRow}>
+        <CustomText style={styles.sectionLabel}>
+          {displayedItems.length} products
+        </CustomText>
+        {selectedIds.size > 0 && (
+          <CustomText style={[styles.sectionLabel, { color: colors.primary }]}>
+            {selectedIds.size} selected
           </CustomText>
-        </View>
-      )}
+        )}
+      </View>
 
       <ProductList
         products={displayedItems}

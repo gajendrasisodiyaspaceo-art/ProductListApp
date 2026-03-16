@@ -1,9 +1,6 @@
 import { StyleSheet, Platform } from 'react-native';
 import { colors, spacing, borderRadius, shadow } from '../../styles/theme';
 
-const IMAGE_WIDTH   = 105;
-const IMAGE_HEIGHT  = 120;
-
 export default StyleSheet.create({
   card: {
     flex: 1,
@@ -12,42 +9,36 @@ export default StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: borderRadius.xl,
     overflow: 'hidden',
-    borderWidth: 0,
     ...Platform.select({
       ios:     { ...shadow.medium },
       android: { elevation: shadow.medium.elevation },
     }),
   },
   cardLandscape: {
-    minHeight: 130,
+    minHeight: 140,
   },
   cardSelected: {
-    backgroundColor: colors.primaryLight,
+    backgroundColor: '#FAFAFF',
   },
 
-  // Left violet stripe shown when selected
+  // Left accent stripe (selected)
   selectedStripe: {
     position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
+    left: 0, top: 0, bottom: 0,
     width: 4,
-    backgroundColor: colors.selectedStripe,
-    borderTopLeftRadius: borderRadius.xl,
-    borderBottomLeftRadius: borderRadius.xl,
-    zIndex: 1,
+    backgroundColor: colors.primary,
+    zIndex: 2,
   },
 
-  // Image
+  // ── Image ──────────────────────────────────────────────────────────────────
   imageWrapper: {
-    width: IMAGE_WIDTH,
-    height: IMAGE_HEIGHT,
+    width: 110,
+    alignSelf: 'stretch',
     backgroundColor: colors.borderLight,
     flexShrink: 0,
   },
   imageWrapperLandscape: {
-    width: 90,
-    height: '100%' as unknown as number,
+    width: 95,
   },
   image: {
     width: '100%',
@@ -61,13 +52,16 @@ export default StyleSheet.create({
     backgroundColor: colors.borderLight,
   },
 
-  // Content
+  // ── Content ────────────────────────────────────────────────────────────────
   content: {
     flex: 1,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md - 1,
-    justifyContent: 'space-between',
+    paddingTop: spacing.md,
+    paddingBottom: spacing.sm + 2,
+    gap: spacing.xs + 1,
   },
+
+  // Title row
   titleRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -79,8 +73,24 @@ export default StyleSheet.create({
     lineHeight: 21,
     color: colors.text,
   },
-  price: {
-    marginTop: spacing.xs,
+
+  // Price badge
+  priceBadge: {
+    flexDirection: 'row',
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    backgroundColor: colors.priceBg,
+    paddingHorizontal: spacing.sm + 2,
+    paddingVertical: spacing.xxs + 2,
+    borderRadius: borderRadius.full,
+    borderWidth: 1,
+    borderColor: '#FFEDD5',
+    gap: spacing.xxs,
+  },
+  priceText: {
+    color: colors.price,
+    fontSize: 15,
+    fontWeight: '800',
     letterSpacing: -0.3,
   },
 
@@ -89,11 +99,17 @@ export default StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: spacing.xs,
-    marginTop: spacing.sm,
   },
   tag: {
     paddingHorizontal: spacing.sm,
-    paddingVertical: 3,
+    paddingVertical: spacing.xxs + 1,
     borderRadius: borderRadius.full,
+  },
+  tagText: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.3,
   },
 });

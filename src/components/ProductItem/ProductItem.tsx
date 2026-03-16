@@ -1,5 +1,5 @@
 import React, { memo, useState } from 'react';
-import { View, TouchableOpacity, Image } from 'react-native';
+import { View, TouchableOpacity, Image, Text } from 'react-native';
 import Icon from '@react-native-vector-icons/material-icons';
 import Checkbox from '../../common/Checkbox/Checkbox';
 import CustomText from '../../common/CustomText/CustomText';
@@ -29,10 +29,10 @@ const ProductItem = memo(({ item, selected, numColumns, onToggleSelect }: Produc
       onPress={() => onToggleSelect(item.id)}
       activeOpacity={0.88}
     >
-      {/* Selected stripe */}
+      {/* Selected accent stripe */}
       {selected && <View style={styles.selectedStripe} />}
 
-      {/* Product Image */}
+      {/* ── Image ── */}
       <View style={[styles.imageWrapper, isLandscape && styles.imageWrapperLandscape]}>
         {imageError ? (
           <View style={styles.imageFallback}>
@@ -48,8 +48,9 @@ const ProductItem = memo(({ item, selected, numColumns, onToggleSelect }: Produc
         )}
       </View>
 
-      {/* Right Content */}
+      {/* ── Content ── */}
       <View style={styles.content}>
+
         {/* Title + Checkbox */}
         <View style={styles.titleRow}>
           <CustomText variant="bodyBold" numberOfLines={2} style={styles.title}>
@@ -62,19 +63,21 @@ const ProductItem = memo(({ item, selected, numColumns, onToggleSelect }: Produc
           />
         </View>
 
-        {/* Price */}
-        <CustomText variant="price" style={styles.price}>
-          ${item.price.toFixed(2)}
-        </CustomText>
+        {/* Price badge */}
+        <View style={styles.priceBadge}>
+          <Icon name="sell" size={13} color={colors.price} />
+          <Text style={styles.priceText}>${item.price.toFixed(2)}</Text>
+        </View>
 
         {/* Tags */}
         <View style={styles.tagsRow}>
           {item.tags.map(tag => (
             <View key={tag} style={[styles.tag, { backgroundColor: getTagColor(tag) }]}>
-              <CustomText variant="tag">{tag}</CustomText>
+              <Text style={styles.tagText}>{tag}</Text>
             </View>
           ))}
         </View>
+
       </View>
     </TouchableOpacity>
   );

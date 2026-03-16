@@ -2,19 +2,22 @@ import { StyleSheet, Platform } from 'react-native';
 import { colors, spacing, borderRadius, shadow } from '../../styles/theme';
 
 export default StyleSheet.create({
+  wrapper: {
+    marginHorizontal: spacing.xl,
+    marginTop: -(spacing.xxl + spacing.sm),   // overlap the header curve
+    marginBottom: spacing.sm,
+    zIndex: 20,
+  },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: spacing.lg,
-    marginTop: spacing.md,
-    marginBottom: spacing.sm,
     backgroundColor: colors.surface,
     borderRadius: borderRadius.full,
     paddingHorizontal: spacing.lg,
-    height: 48,
+    height: 52,
     ...Platform.select({
-      ios:     { ...shadow.light },
-      android: { elevation: 3 },
+      ios:     { ...shadow.medium },
+      android: { elevation: 8 },
     }),
   },
   icon: {
@@ -30,5 +33,11 @@ export default StyleSheet.create({
   clearBtn: {
     padding: spacing.xs,
     marginLeft: spacing.xs,
+    backgroundColor: colors.borderLight,
+    borderRadius: borderRadius.full,
+    width: 24,
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
