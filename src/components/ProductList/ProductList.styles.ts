@@ -13,6 +13,7 @@ export default StyleSheet.create({
   },
   columnWrapper: {
     gap: spacing.md,
+    marginHorizontal: spacing.md ,
   },
   emptyContainer: {
     flex: 1,

@@ -1,16 +1,16 @@
-import { StyleSheet, Platform } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { colors, spacing, borderRadius } from '../../styles/theme';
 
 export default StyleSheet.create({
   container: {
     paddingHorizontal: spacing.xl,
-    paddingTop: Platform.OS === 'android' ? spacing.lg : spacing.sm,
-    paddingBottom: spacing.xxl + spacing.xl,   // extra bottom — search will overlap
+    paddingTop: 0,
+    paddingBottom: spacing.xxl + spacing.xl,  
     backgroundColor: colors.headerBg,
     borderBottomLeftRadius:  borderRadius.xxl + 6,
     borderBottomRightRadius: borderRadius.xxl + 6,
     zIndex: 10,
-    // shadow below the curve
+  
     shadowColor: colors.headerBg,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.35,

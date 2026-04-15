@@ -13,7 +13,7 @@ export type LanguageCode = keyof typeof LANGUAGES;
 i18n
   .use(initReactI18next)
   .init({
-    compatibilityJSON: 'v3',
+    compatibilityJSON: 'v4',
     resources: {
       en: { translation: en },
       ar: { translation: ar },

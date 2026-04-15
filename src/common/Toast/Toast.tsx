@@ -13,11 +13,11 @@ interface ToastProps {
   type?: ToastType;
 }
 
-const TOAST_CONFIG: Record<ToastType, { icon: string; color: string }> = {
+const TOAST_CONFIG = {
   success: { icon: 'check-circle', color: colors.success },
   error:   { icon: 'error',        color: colors.danger  },
   info:    { icon: 'info',         color: colors.primary },
-};
+} as const;
 
 const Toast = memo(({ visible, message, type = 'success' }: ToastProps) => {
   const opacity    = useRef(new Animated.Value(0)).current;

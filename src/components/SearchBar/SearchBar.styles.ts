@@ -4,9 +4,12 @@ import { colors, spacing, borderRadius, shadow } from '../../styles/theme';
 export default StyleSheet.create({
   wrapper: {
     marginHorizontal: spacing.xl,
-    marginTop: -(spacing.xxl + spacing.sm),   // overlap the header curve
+    marginTop: -(spacing.xxl + spacing.sm),   
     marginBottom: spacing.sm,
     zIndex: 20,
+    ...Platform.select({
+      android: { elevation: 12 },
+    }),
   },
   container: {
     flexDirection: 'row',
@@ -17,7 +20,7 @@ export default StyleSheet.create({
     height: 52,
     ...Platform.select({
       ios:     { ...shadow.medium },
-      android: { elevation: 8 },
+      android: { elevation: 12 },
     }),
   },
   icon: {

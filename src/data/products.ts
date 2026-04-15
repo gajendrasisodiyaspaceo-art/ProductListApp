@@ -106,4 +106,23 @@ export const INITIAL_PRODUCTS: Product[] = [
     tags: ['kitchen', 'cookware', 'cooking'],
     image: require('../assets/images/cooking_pan.jpg'),
   },
+  
 ];
+
+// ─── Infinite Scroll: Generate 100 products from existing 15 ───
+//
+// export const generateProducts = (count: number): Product[] => {
+//   return Array.from({ length: count }, (_, i) => {
+//     const base = INITIAL_PRODUCTS[i % INITIAL_PRODUCTS.length];
+//     return {
+//       ...base,
+//       id: String(i + 1),
+//       title: i < INITIAL_PRODUCTS.length
+//         ? base.title
+//         : `${base.title} #${Math.floor(i / INITIAL_PRODUCTS.length) + 1}`,
+//       price: +(base.price * (0.8 + Math.random() * 0.4)).toFixed(2),
+//     };
+//   });
+// };
+//
+// export const ALL_PRODUCTS = generateProducts(100);

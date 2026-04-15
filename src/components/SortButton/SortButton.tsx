@@ -8,13 +8,14 @@ import { colors } from '../../styles/theme';
 interface SortButtonProps {
   sortState: SortState;
   onPress: () => void;
+  dataEmpty?: boolean;
 }
 
-const SORT_ICON: Record<SortState, string> = {
+const SORT_ICON = {
   none: 'sort',
   asc:  'arrow-upward',
   desc: 'arrow-downward',
-};
+} as const;
 
 const SORT_I18N_KEY: Record<SortState, string> = {
   none: 'sort.default',
@@ -22,16 +23,19 @@ const SORT_I18N_KEY: Record<SortState, string> = {
   desc: 'sort.desc',
 };
 
-const SortButton = memo(({ sortState, onPress }: SortButtonProps) => {
+const SortButton = memo(({ sortState, onPress,dataEmpty }: SortButtonProps) => {
   const { t } = useTranslation();
   const isActive  = sortState !== 'none';
   const iconColor = isActive ? colors.textInverse : colors.primary;
+console.log('check dataEmpty',dataEmpty);
 
-  return (
+return (
     <CustomButton
+    dataEmpty={dataEmpty}
       label={t(SORT_I18N_KEY[sortState])}
       variant={isActive ? 'primary' : 'ghost'}
       onPress={onPress}
+      disabled={dataEmpty}
       leftIcon={<Icon name={SORT_ICON[sortState]} size={15} color={iconColor} />}
     />
   );

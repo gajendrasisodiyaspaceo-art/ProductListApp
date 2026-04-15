@@ -11,6 +11,7 @@ interface CustomButtonProps extends TouchableOpacityProps {
   containerStyle?: ViewStyle;
   labelStyle?: TextStyle;
   leftIcon?: React.ReactNode;
+dataEmpty?: boolean;
 }
 
 const CustomButton = memo(({
@@ -20,6 +21,7 @@ const CustomButton = memo(({
   labelStyle,
   leftIcon,
   disabled,
+  
   ...rest
 }: CustomButtonProps) => (
   <TouchableOpacity

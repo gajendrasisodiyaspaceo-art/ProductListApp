@@ -34,27 +34,30 @@ const useAppLanguage = () => {
     await AsyncStorage.setItem(STORAGE_KEY, lang);
 
     if (willChangeDirection) {
-      Alert.alert(
-        i18n.t('language.restart'),
-        i18n.t('language.restartMsg'),
-        [
-          {
-            text: i18n.t('language.cancel'),
-            style: 'cancel',
-            onPress: async () => {
-              await AsyncStorage.setItem(STORAGE_KEY, currentLang);
-            },
-          },
-          {
-            text: i18n.t('language.restartBtn'),
-            style: 'destructive',
-            onPress: () => {
-              I18nManager.forceRTL(LANGUAGES[lang].isRTL);
+      // Alert.alert(
+      //   i18n.t('language.restart'),
+      //   i18n.t('language.restartMsg'),
+      //   [
+      //     {
+      //       text: i18n.t('language.cancel'),
+      //       style: 'cancel',
+      //       onPress: async () => {
+      //         await AsyncStorage.setItem(STORAGE_KEY, currentLang);
+      //       },
+      //     },
+      //     {
+      //       text: i18n.t('language.restartBtn'),
+      //       style: 'destructive',
+      //       onPress: () => {
+      //         I18nManager.forceRTL(LANGUAGES[lang].isRTL);
+      //         RNRestart.restart();
+      //       },
+      //     },
+      //   ],
+      // );
+      //  await AsyncStorage.setItem(STORAGE_KEY, currentLang);
+         I18nManager.forceRTL(LANGUAGES[lang].isRTL);
               RNRestart.restart();
-            },
-          },
-        ],
-      );
     } else {
       await i18n.changeLanguage(lang);
     }

@@ -1,5 +1,5 @@
-import { StyleSheet } from 'react-native';
-import { colors, spacing, borderRadius, typography } from '../../styles/theme';
+import { StyleSheet, Platform } from 'react-native';
+import { colors, spacing, borderRadius, typography, shadow } from '../../styles/theme';
 
 export default StyleSheet.create({
   root: {
@@ -7,7 +7,6 @@ export default StyleSheet.create({
     backgroundColor: colors.background,
   },
 
-  // Section label above list
   sectionRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -23,7 +22,6 @@ export default StyleSheet.create({
     letterSpacing: 0.8,
   },
 
-  // Chips row
   chipsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -56,5 +54,58 @@ export default StyleSheet.create({
     color: colors.chipText,
     ...typography.small,
     fontWeight: '600',
+  },
+
+  tagFilterRow: {
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing.sm,
+  },
+  tagChip: {
+    paddingHorizontal: spacing.md + 2,
+    paddingVertical: spacing.xs + 2,
+    borderRadius: borderRadius.full,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginRight: spacing.sm,
+  },
+  tagChipActive: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  tagChipText: {
+    ...typography.small,
+    fontWeight: '600',
+    color: colors.textSecondary,
+  },
+  tagChipTextActive: {
+    color: colors.textInverse,
+  },
+
+  bottomBar: {
+    position: 'absolute',
+    bottom: spacing.xl,
+    left: spacing.lg,
+    right: spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.xl,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    gap: spacing.md,
+    ...Platform.select({
+      ios: { ...shadow.strong },
+      android: { elevation: 8 },
+    }),
+  },
+  bottomBarClose: {
+    padding: spacing.xs,
+  },
+  bottomBarCount: {
+    color: colors.text,
+  },
+  bottomBarAction: {
+    padding: spacing.sm,
   },
 });

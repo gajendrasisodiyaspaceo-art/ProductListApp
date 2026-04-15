@@ -6,11 +6,12 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.xl,
     paddingVertical: spacing.sm + 2,
     borderRadius: borderRadius.full,
     borderWidth: 0,
     gap: spacing.xs,
+    marginRight: spacing.xxl + 10,
   },
 
   // Variants

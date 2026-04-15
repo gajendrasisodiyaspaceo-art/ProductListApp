@@ -1,10 +1,11 @@
 import React, { memo } from 'react';
 import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import Icon from '@react-native-vector-icons/material-icons';
 import CustomText from '../../common/CustomText/CustomText';
 import LanguageSelector from '../LanguageSelector/LanguageSelector';
-import { colors } from '../../styles/theme';
+import { colors, spacing } from '../../styles/theme';
 import styles from './Header.styles';
 
 interface HeaderProps {
@@ -14,11 +15,11 @@ interface HeaderProps {
 
 const Header = memo(({ itemCount, isLandscape }: HeaderProps) => {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingTop: insets.top + spacing.md }]}>
       <View style={styles.topRow}>
-        {/* Left: icon + title */}
         <View>
           <View style={styles.titleRow}>
             <View style={styles.iconBg}>
@@ -28,14 +29,9 @@ const Header = memo(({ itemCount, isLandscape }: HeaderProps) => {
               {t('header.title')}
             </CustomText>
           </View>
-          <CustomText variant="caption" style={styles.subtitle}>
-            {t('header.itemCount', { count: itemCount })}
-            {'  ·  '}
-            {isLandscape ? t('header.landscape') : t('header.portrait')}
-          </CustomText>
+         
         </View>
 
-        {/* Right: language selector */}
         <LanguageSelector />
       </View>
     </View>

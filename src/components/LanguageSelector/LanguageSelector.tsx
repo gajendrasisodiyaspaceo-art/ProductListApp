@@ -8,32 +8,22 @@ import styles from './LanguageSelector.styles';
 const LanguageSelector = memo(() => {
   const { currentLang, changeLanguage } = useAppLanguage();
 
+  // Show language switch 
+  const otherCode: LanguageCode = currentLang === 'en' ? 'ar' : 'en';
+  const { flag, label } = LANGUAGES[otherCode];
+
   return (
     <View style={styles.container}>
-      {(Object.keys(LANGUAGES) as LanguageCode[]).map(code => {
-        const { flag, isRTL } = LANGUAGES[code];
-        const isActive = currentLang === code;
-
-        return (
-          <TouchableOpacity
-            key={code}
-            style={[styles.btn, isActive && styles.btnActive]}
-            onPress={() => changeLanguage(code)}
-            activeOpacity={0.75}
-          >
-            <CustomText style={styles.flag}>{flag}</CustomText>
-            <CustomText
-              variant="small"
-              style={[styles.label, isActive && styles.labelActive]}
-            >
-              {code.toUpperCase()}
-            </CustomText>
-            {isRTL && (
-              <CustomText style={styles.rtlBadge}>RTL</CustomText>
-            )}
-          </TouchableOpacity>
-        );
-      })}
+      <TouchableOpacity
+        style={styles.btn}
+        onPress={() => changeLanguage(otherCode)}
+        activeOpacity={0.75}
+      >
+        <CustomText style={styles.flag}>{flag}</CustomText>
+        <CustomText variant="small" style={styles.label}>
+          {label}
+        </CustomText>
+      </TouchableOpacity>
     </View>
   );
 });

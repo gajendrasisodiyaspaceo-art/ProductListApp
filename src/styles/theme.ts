@@ -1,17 +1,15 @@
-// ─── Global Theme ─────────────────────────────────────────────────────────────
+// ─── Global Theme ─────────────
 
 export const colors = {
-  // Brand — Violet
+
   primary:       '#7C3AED',
   primaryLight:  '#EDE9FE',
   primaryDark:   '#5B21B6',
   primaryMid:    '#8B5CF6',
 
-  // Price Accent — Orange
   price:         '#EA580C',
   priceBg:       '#FFF7ED',
 
-  // Semantic
   success:       '#10B981',
   successLight:  '#D1FAE5',
   successDark:   '#059669',
@@ -21,21 +19,18 @@ export const colors = {
   warning:       '#F59E0B',
   warningLight:  '#FEF9C3',
 
-  // Surface
   background:    '#F1F5F9',
   surface:       '#FFFFFF',
   border:        '#E2E8F0',
   borderLight:   '#F1F5F9',
   borderMuted:   '#CBD5E1',
 
-  // Header (Dark Violet-Navy)
   headerBg:      '#1E1B4B',
   headerBgLight: '#2D2A6E',
   headerText:    '#FFFFFF',
   headerSub:     '#A5B4FC',
   headerBorder:  '#312E81',
 
-  // Text
   text:            '#0F172A',
   textSecondary:   '#64748B',
   textMuted:       '#94A3B8',
@@ -43,7 +38,6 @@ export const colors = {
   textTag:         '#374151',
   textInverse:     '#FFFFFF',
 
-  // Misc
   checkboxBorder:  '#CBD5E1',
   chipSearch:      '#EDE9FE',
   chipWarn:        '#FEF9C3',
